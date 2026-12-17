@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --cs-canvas: #f5f7fb;
+  --cs-surface: #ffffff;
+  --cs-surface-rgb: 255 255 255;
+  --cs-surface-alt: #f8faff;
+  --cs-surface-alt-rgb: 248 250 255;
+  --cs-surface-raised: #eef2f8;
+  --cs-stroke: #e3e8f1;
+  --cs-stroke-soft: #edf0f5;
+  --cs-ink: #172033;
+  --cs-muted: #647089;
+  --cs-faint: #8993a7;
+  --cs-primary: #2563eb;
+  --cs-primary-contrast: #ffffff;
+  --cs-primary-dim: #e8efff;
+  --cs-primary-dim-rgb: 232 239 255;
+  --cs-amber: #d97706;
+  --cs-amber-dim: #fff3dc;
+  --cs-amber-dim-rgb: 255 243 220;
+  --cs-coral: #dc4c4c;
+  --cs-coral-dim: #ffebeb;
+  --cs-coral-dim-rgb: 255 235 235;
+  --cs-violet: #7654d6;
+  --cs-violet-dim: #f0ebff;
+  --cs-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .045);
+  --cs-shadow-soft: 0 4px 16px rgba(16, 24, 40, .06);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cs-canvas: #090909;
+  --cs-surface: #101010;
+  --cs-surface-rgb: 16 16 16;
+  --cs-surface-alt: #171717;
+  --cs-surface-alt-rgb: 23 23 23;
+  --cs-surface-raised: #202020;
+  --cs-stroke: #303030;
+  --cs-stroke-soft: #242424;
+  --cs-ink: #f3f4f6;
+  --cs-muted: #b0b0b0;
+  --cs-faint: #858585;
+  --cs-primary: #55d6b0;
+  --cs-primary-contrast: #062a22;
+  --cs-primary-dim: #1b4d43;
+  --cs-primary-dim-rgb: 27 77 67;
+  --cs-amber: #f2b84b;
+  --cs-amber-dim: #51401f;
+  --cs-amber-dim-rgb: 81 64 31;
+  --cs-coral: #f2746b;
+  --cs-coral-dim: #512b2b;
+  --cs-coral-dim-rgb: 81 43 43;
+  --cs-violet: #a49bff;
+  --cs-violet-dim: #302d59;
+  --cs-shadow: 0 1px 0 rgba(255,255,255,.025) inset, 0 10px 28px rgba(0,0,0,.22);
+  --cs-shadow-soft: 0 6px 20px rgba(0,0,0,.22);
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.scan-line { animation: scan-sweep 2.4s ease-in-out infinite; }
+
+@keyframes dash-in {
+  from { stroke-dashoffset: var(--dash-start); }
+  to { stroke-dashoffset: var(--dash-end); }
+}
+.ring-animate { animation: dash-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+html { min-width: 320px; background: var(--cs-canvas); scrollbar-color: var(--cs-stroke) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--cs-stroke); border-radius: 8px; }
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--cs-canvas);
+  color: var(--cs-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: color-mix(in srgb, var(--cs-primary) 22%, transparent); }
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+/* Consistent premium SaaS surfaces across existing pages. */
+[class~="rounded-xl"][class*="border-stroke"] { transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 9px;
+}
+input::placeholder, textarea::placeholder { color: var(--cs-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line, .ring-animate { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
